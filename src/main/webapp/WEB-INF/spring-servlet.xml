@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:mvc="http://www.springframework.org/schema/mvc"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           https://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/mvc
+           https://www.springframework.org/schema/mvc/spring-mvc.xsd
+           http://www.springframework.org/schema/context
+           https://www.springframework.org/schema/context/spring-context.xsd">
+
+    <context:component-scan base-package="com.classroom.ksh.controller"/>
+
+    <bean class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+        <property name="prefix" value="/WEB-INF/views/" />
+        <property name="suffix" value=".jsp" />
+    </bean>
+
+    <mvc:annotation-driven />
+	<mvc:default-servlet-handler />
+
+    <bean id="messageSource" class="org.springframework.context.support.ResourceBundleMessageSource">
+        <property name="basename" value="message" />
+    </bean>
+    
+    <bean id="multipartResolver" class="org.springframework.web.multipart.support.StandardServletMultipartResolver" />
+
+    <mvc:resources location="/resources/" mapping="/resources/**" />
+    
+    
+    <mvc:interceptors>
+	    <mvc:interceptor>
+	        <mvc:mapping path="/**" />
+	        <mvc:exclude-mapping path="/login" />
+	        <mvc:exclude-mapping path="/register" />
+	        <mvc:exclude-mapping path="/verify-email" />
+	        <mvc:exclude-mapping path="/resend-otp" />
+	        <mvc:exclude-mapping path="/reset-password" />
+	        <mvc:exclude-mapping path="/forgot-password" />
+	        <mvc:exclude-mapping path="/favicon.ico" />
+	        <mvc:exclude-mapping path="/" />
+	        <mvc:exclude-mapping path="/resources/**" />
+	        <bean class="com.classroom.ksh.controller.interceptor.LoginInterceptor" />
+	    </mvc:interceptor>
+	</mvc:interceptors>
+
+</beans>

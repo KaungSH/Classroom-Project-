@@ -1,0 +1,78 @@
+package com.classroom.ksh.viewentity;
+
+import java.time.LocalDateTime;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.EnumType;
+import javax.persistence.Enumerated;
+import javax.persistence.Id;
+import javax.persistence.Table;
+
+import org.hibernate.annotations.Immutable;
+
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
+
+import com.classroom.ksh.enums.AdminStatus;
+import com.classroom.ksh.enums.MembershipRole;
+import com.classroom.ksh.enums.MembershipStatus;
+
+@Entity
+@Table(name = "v_memberships")
+@Immutable
+@Getter
+@NoArgsConstructor
+@ToString
+public class VMemberships {
+
+	@Id
+	@Column(name = "view_id")
+	private String viewId;
+	
+    @Column(name = "membership_id")
+    private String membershipId;
+
+    @Column(name = "user_id")
+    private String userId;
+
+    @Column(name = "username")
+    private String username;
+
+    @Column(name = "email")
+    private String email;
+    
+    @Column(name = "password")
+    private String password;
+
+    @Column(name = "profile_img_path")
+    private String profileImgPath;
+
+    @Column(name = "created_at")
+    private LocalDateTime createdAt;
+
+    @Column(name = "is_removed")
+    private Boolean isRemoved;
+
+    @Column(name = "is_suspended")
+    private Boolean isSuspended;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "admin_status")
+    private AdminStatus adminStatus;
+
+    @Column(name = "suspension_end_date")
+    private LocalDateTime suspensionEndDate;
+
+    @Column(name = "classroom_id")
+    private String classroomId;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "role")
+    private MembershipRole role;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "status")
+    private MembershipStatus status;
+}
