@@ -102,11 +102,40 @@ cd Classroom-Project-
 
 ### 2. Configure the Database
 
-Create the MySQL database:
+First, create the MySQL database:
 
 ```sql
 CREATE DATABASE classroomdb2;
 ```
+
+#### Import the Database Schema
+
+The project includes a SQL schema file containing the database structure required by the application, including tables, relationships, views, and stored procedures.
+
+To initialize the database:
+
+1. Open MySQL Workbench and connect to your MySQL server.
+2. Select **File → Open SQL Script**.
+3. Browse to the project's `database/` directory and open `classroomdb2_schema.sql`.
+4. Make sure the script targets the `classroomdb2` database.
+5. Execute the SQL script using the lightning bolt button.
+6. Refresh the **Schemas** panel and verify that the database objects have been created.
+
+Alternatively, you can import the schema using MySQL Command Prompt:
+
+```bash
+mysql -u root -p classroomdb2 < database/classroomdb2_schema.sql
+```
+
+If the SQL file includes its own `CREATE DATABASE` and `USE` statements, you can execute it without specifying the database name:
+
+```bash
+mysql -u root -p < database/classroomdb2_schema.sql
+```
+
+**Note:** The schema file contains database definitions only. It does not include actual user accounts, classroom records, assignments, submissions, or other application data.
+
+#### Configure the Database Connection
 
 Configure your database connection using the database configuration in the project.
 
@@ -115,8 +144,6 @@ Update the connection details to match your local MySQL installation:
 - Database URL
 - Database username
 - Database password
-
-**Note:** The database schema must also be imported or initialized before running the application. Refer to the project's SQL scripts if provided.
 
 ### 3. Configure Email Delivery
 
@@ -208,5 +235,3 @@ This project was developed as a practical Java web application project to apply 
 ## License
 
 This project is currently provided for educational and portfolio purposes.
-
-A license can be added later if you wish to specify how others may use, modify, and distribute the source code.
