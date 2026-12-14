@@ -169,40 +169,35 @@ public class StarterController {
     }
     
     @GetMapping("/files/download")
-    public void downloadFile(
-            @RequestParam("attachmentId") String attachmentId,
-            HttpSession session,
-            HttpServletResponse response) throws IOException {
+    public void downloadFile(@RequestParam("attachmentId") String attachmentId, HttpSession session, HttpServletResponse response) throws IOException {
 
-        LoginModel loginModel =
-            (LoginModel) session.getAttribute("loggedInUser");
+        LoginModel loginModel = (LoginModel) session.getAttribute("loggedInUser");
 
-        AttachmentsModel attachment =
-            attachService.getByAttachmentId(attachmentId);
+        AttachmentsModel attachment = attachService.getByAttachmentId(attachmentId);
 
         String classroomId = null;
 
         if (attachment.getAnnouncementId() != null) {
-
-            classroomId = announceService
-                .getByAnnouncementId(attachment.getAnnouncementId())
-                .getClassroomId();
-
+        	AnnouncementsModel announce = announceService.getByAnnouncementId(attachment.getAnnouncementId());
+        	if(announce.getIsDeleted() == true) {
+        		throw new ResourceNotFoundException("Attachment");
+        	}
+            classroomId = announce.getClassroomId();
+            
         } else if (attachment.getAssignmentId() != null) {
-
-            classroomId = assignService
-                .getByAssignmentId(attachment.getAssignmentId())
-                .getClassroomId();
-
+        	AssignmentsModel assign = assignService.getByAssignmentId(attachment.getAssignmentId());
+        	if(assign.getIsDeleted() == true) {
+        		throw new ResourceNotFoundException("Attachment");
+        	}
+            classroomId = assign.getClassroomId();
+            
         } else if (attachment.getSubmissionId() != null) {
-
-            String assignmentId = submissionService
-                .getBySubmissionId(attachment.getSubmissionId())
-                .getAssignmentId();
-
-            classroomId = assignService
-                .getByAssignmentId(assignmentId)
-                .getClassroomId();
+            String assignmentId = submissionService.getBySubmissionId(attachment.getSubmissionId()).getAssignmentId();
+            AssignmentsModel assign = assignService.getByAssignmentId(assignmentId);
+            if(assign.getIsDeleted() == true) {
+            	throw new ResourceNotFoundException("Attachment");
+            }
+            classroomId = assign.getClassroomId();
 
         } else {
             throw new ResourceNotFoundException("Attachment");
