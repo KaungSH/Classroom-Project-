@@ -15,7 +15,7 @@ import com.classroom.ksh.model.SubmissionsModel;
 import com.classroom.ksh.repository.interfaces.SubmissionsRepositoryInterface;
 import com.classroom.ksh.service.interfaces.SubmissionsServiceInterface;
 import com.classroom.ksh.service.mappers.SubmissionsMapper;
-import com.classroom.ksh.viewentity.VSubmissions;
+//import com.classroom.ksh.viewentity.VSubmissions;
 
 import lombok.RequiredArgsConstructor;
 
@@ -101,25 +101,25 @@ public class SubmissionsService implements SubmissionsServiceInterface {
 		return subRepo.historySubmission(subMapper.toEntity(submission));
 	}
 
-	@Override
-	public List<VSubmissions> getSubmissionsViews() {
-		return subRepo.getSubmissionsViews();
-	}
-
-	@Override
-	public VSubmissions getSubmissionsViewBySubmissionId(String submissionId) {
-		return subRepo.getSubmissionsViewBySubmissionId(submissionId);
-	}
+//	@Override
+//	public List<VSubmissions> getSubmissionsViews() {
+//		return subRepo.getSubmissionsViews();
+//	}
+//
+//	@Override
+//	public VSubmissions getSubmissionsViewBySubmissionId(String submissionId) {
+//		return subRepo.getSubmissionsViewBySubmissionId(submissionId);
+//	}
 
 	@Override
 	public SubmissionsModel getSpecificSubmissions(String assignmentId, String membershipId) {
 		return subMapper.toModel(subRepo.getSpecificSubmissions(assignmentId, membershipId));
 	}
 
-	@Override
-	public List<VSubmissions> getSubmissionsViewsByAssignmentIdAndStatus(String assignmentId, SubmissionStatus status) {
-		return subRepo.getSubmissionsViewsByAssignmentIdAndStatus(assignmentId, status);
-	}
+//	@Override
+//	public List<VSubmissions> getSubmissionsViewsByAssignmentIdAndStatus(String assignmentId, SubmissionStatus status) {
+//		return subRepo.getSubmissionsViewsByAssignmentIdAndStatus(assignmentId, status);
+//	}
 
 	@Override
 	public List<SubmissionsModel> getByMembershipId(String membershipId) {

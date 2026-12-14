@@ -13,7 +13,7 @@ import com.classroom.ksh.model.AnnouncementsModel;
 import com.classroom.ksh.repository.interfaces.AnnouncementsRepositoryInterface;
 import com.classroom.ksh.service.interfaces.AnnouncementsServiceInterface;
 import com.classroom.ksh.service.mappers.AnnouncementsMapper;
-import com.classroom.ksh.viewentity.VAnnouncements;
+//import com.classroom.ksh.viewentity.VAnnouncements;
 
 import lombok.RequiredArgsConstructor;
 
@@ -114,28 +114,28 @@ public class AnnouncementsService implements AnnouncementsServiceInterface {
 		return announceMapper.toModelList(announceRepo.getDeletedByClassroomIdAndMembershipsId(membershipId));
 	}
 
-	@Override
-	public List<VAnnouncements> getAnnouncementsViews() {
-		return announceRepo.getAnnouncementsViews();
-	}
-
-	@Override
-	public List<VAnnouncements> getAnnouncementsViewsByClassroomId(String classroomId) {
-		return announceRepo.getAnnouncementsViewsByClassroomId(classroomId);
-	}
-
-	@Override
-	public List<VAnnouncements> getAnnouncementsViewsByMembershipId(String membershipId) {
-		return announceRepo.getAnnouncementsViewsByMembershipId(membershipId);
-	}
-
-	@Override
-	public VAnnouncements getAnnouncementViewByAnnouncementId(String announcementId) {
-		VAnnouncements view =  announceRepo.getAnnouncementViewByAnnouncementId(announcementId);
-		if (view == null) {
-			 throw new ResourceNotFoundException("Announcement");
-		}
-		return view;
-	}
+//	@Override
+//	public List<VAnnouncements> getAnnouncementsViews() {
+//		return announceRepo.getAnnouncementsViews();
+//	}
+//
+//	@Override
+//	public List<VAnnouncements> getAnnouncementsViewsByClassroomId(String classroomId) {
+//		return announceRepo.getAnnouncementsViewsByClassroomId(classroomId);
+//	}
+//
+//	@Override
+//	public List<VAnnouncements> getAnnouncementsViewsByMembershipId(String membershipId) {
+//		return announceRepo.getAnnouncementsViewsByMembershipId(membershipId);
+//	}
+//
+//	@Override
+//	public VAnnouncements getAnnouncementViewByAnnouncementId(String announcementId) {
+//		VAnnouncements view =  announceRepo.getAnnouncementViewByAnnouncementId(announcementId);
+//		if (view == null) {
+//			 throw new ResourceNotFoundException("Announcement");
+//		}
+//		return view;
+//	}
 
 }

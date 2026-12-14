@@ -9,7 +9,7 @@ import org.springframework.stereotype.Repository;
 
 import com.classroom.ksh.entity.Announcements;
 import com.classroom.ksh.repository.interfaces.AnnouncementsRepositoryInterface;
-import com.classroom.ksh.viewentity.VAnnouncements;
+//import com.classroom.ksh.viewentity.VAnnouncements;
 
 import lombok.RequiredArgsConstructor;
 
@@ -91,24 +91,24 @@ public class AnnouncementsRepository implements AnnouncementsRepositoryInterface
 		return getSession().createQuery("select distinct a from Announcements a join fetch a.classroom join fetch a.membership where a.deletedBy.membershipId = :membershipId and a.isDeleted = true order by a.deletedAt desc", Announcements.class).setParameter("membershipId", membershipId).getResultList();
 	}
 
-	@Override
-	public List<VAnnouncements> getAnnouncementsViews() {
-		return getSession().createQuery("from VAnnouncements", VAnnouncements.class).getResultList();
-	}
-
-	@Override
-	public List<VAnnouncements> getAnnouncementsViewsByClassroomId(String classroomId) {
-		return getSession().createQuery("from VAnnouncements where classroomId = :classroomId", VAnnouncements.class).setParameter("classroomId", classroomId).getResultList();
-	}
-
-	@Override
-	public List<VAnnouncements> getAnnouncementsViewsByMembershipId(String membershipId) {
-		return getSession().createQuery("from VAnnouncements where membershipId = :membershipId", VAnnouncements.class).setParameter("membershipId", membershipId).getResultList();
-	}
-
-	@Override
-	public VAnnouncements getAnnouncementViewByAnnouncementId(String announcementId) {
-		return getSession().createQuery("from VAnnouncements where announcementId = announcementId", VAnnouncements.class).setParameter("announcementId", announcementId).getSingleResult();
-	}
+//	@Override
+//	public List<VAnnouncements> getAnnouncementsViews() {
+//		return getSession().createQuery("from VAnnouncements", VAnnouncements.class).getResultList();
+//	}
+//
+//	@Override
+//	public List<VAnnouncements> getAnnouncementsViewsByClassroomId(String classroomId) {
+//		return getSession().createQuery("from VAnnouncements where classroomId = :classroomId", VAnnouncements.class).setParameter("classroomId", classroomId).getResultList();
+//	}
+//
+//	@Override
+//	public List<VAnnouncements> getAnnouncementsViewsByMembershipId(String membershipId) {
+//		return getSession().createQuery("from VAnnouncements where membershipId = :membershipId", VAnnouncements.class).setParameter("membershipId", membershipId).getResultList();
+//	}
+//
+//	@Override
+//	public VAnnouncements getAnnouncementViewByAnnouncementId(String announcementId) {
+//		return getSession().createQuery("from VAnnouncements where announcementId = announcementId", VAnnouncements.class).setParameter("announcementId", announcementId).getSingleResult();
+//	}
 
 }

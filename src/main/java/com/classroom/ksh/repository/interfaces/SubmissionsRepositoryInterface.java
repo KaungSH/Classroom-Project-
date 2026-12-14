@@ -4,7 +4,7 @@ import java.util.List;
 
 import com.classroom.ksh.entity.Submissions;
 import com.classroom.ksh.enums.SubmissionStatus;
-import com.classroom.ksh.viewentity.VSubmissions;
+//import com.classroom.ksh.viewentity.VSubmissions;
 
 public interface SubmissionsRepositoryInterface {
 	public String saveSubmission(Submissions submission);
@@ -20,10 +20,10 @@ public interface SubmissionsRepositoryInterface {
 	public List<Submissions> getBySubmissionStatusAndAssignmentId(SubmissionStatus status, String assignmentId);
 	public String permDeleteSubmission(Submissions submission);
 	public String historySubmission(Submissions submission);
-	public List<VSubmissions> getSubmissionsViews();
-	public VSubmissions getSubmissionsViewBySubmissionId(String submissionId);
+//	public List<VSubmissions> getSubmissionsViews();
+//	public VSubmissions getSubmissionsViewBySubmissionId(String submissionId);
 	public Submissions getSpecificSubmissions(String assignmentId, String membershipId);
-	public List<VSubmissions> getSubmissionsViewsByAssignmentIdAndStatus(String assignmentId, SubmissionStatus status); 
+//	public List<VSubmissions> getSubmissionsViewsByAssignmentIdAndStatus(String assignmentId, SubmissionStatus status); 
 	public List<Submissions> getByMembershipId(String membershipId);
 	List<Submissions> getHistoryByAssignmentId(String assignmentId);
 

@@ -10,7 +10,7 @@ import org.springframework.stereotype.Repository;
 
 import com.classroom.ksh.entity.Assignments;
 import com.classroom.ksh.repository.interfaces.AssignmentsRepositoryInterface;
-import com.classroom.ksh.viewentity.VAssignments;
+//import com.classroom.ksh.viewentity.VAssignments;
 
 import lombok.RequiredArgsConstructor;
 
@@ -109,25 +109,25 @@ public class AssignmentsRepository implements AssignmentsRepositoryInterface{
 		return getSession().createQuery("select distinct a from Assignments a join fetch a.classroom join fetch a.membership where a.deletedBy.membershipId = :membershipId and a.isDeleted = true order by a.deletedAt desc", Assignments.class).setParameter("membershipId", membershipId).getResultList();
 	}
 
-	@Override
-	public List<VAssignments> getAssignmentViews() {
-		return getSession().createQuery("from VAssignments", VAssignments.class).getResultList();
-	}
-
-	@Override
-	public List<VAssignments> getAssignmentViewsByMembershipId(String membershipId) {
-		return getSession().createQuery("from VAssignments where membershipId = :membershipId", VAssignments.class).setParameter("membershipId", membershipId).getResultList();
-	}
-
-	@Override
-	public List<VAssignments> getAssignmentViewsByClassroomId(String classroomId) {
-		return getSession().createQuery("from VAssignments where classroomId = :classroomId", VAssignments.class).setParameter("classroomId", classroomId).getResultList();
-	}
-
-	@Override
-	public VAssignments getAssignmentViewByAssignmentId(String assignmentId) {
-		return getSession().createQuery("from VAssignments where assignmentId = :assignmentId", VAssignments.class).setParameter("assignmentId", assignmentId).getSingleResult();
-	}
+//	@Override
+//	public List<VAssignments> getAssignmentViews() {
+//		return getSession().createQuery("from VAssignments", VAssignments.class).getResultList();
+//	}
+//
+//	@Override
+//	public List<VAssignments> getAssignmentViewsByMembershipId(String membershipId) {
+//		return getSession().createQuery("from VAssignments where membershipId = :membershipId", VAssignments.class).setParameter("membershipId", membershipId).getResultList();
+//	}
+//
+//	@Override
+//	public List<VAssignments> getAssignmentViewsByClassroomId(String classroomId) {
+//		return getSession().createQuery("from VAssignments where classroomId = :classroomId", VAssignments.class).setParameter("classroomId", classroomId).getResultList();
+//	}
+//
+//	@Override
+//	public VAssignments getAssignmentViewByAssignmentId(String assignmentId) {
+//		return getSession().createQuery("from VAssignments where assignmentId = :assignmentId", VAssignments.class).setParameter("assignmentId", assignmentId).getSingleResult();
+//	}
 
 	@Override
 	public List<Assignments> getDueByClassroomId(String classroomId) {

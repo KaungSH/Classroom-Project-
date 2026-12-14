@@ -9,7 +9,7 @@ import org.springframework.stereotype.Repository;
 import com.classroom.ksh.entity.Submissions;
 import com.classroom.ksh.enums.SubmissionStatus;
 import com.classroom.ksh.repository.interfaces.SubmissionsRepositoryInterface;
-import com.classroom.ksh.viewentity.VSubmissions;
+//import com.classroom.ksh.viewentity.VSubmissions;
 
 import lombok.RequiredArgsConstructor;
 
@@ -106,15 +106,15 @@ public class SubmissionsRepository implements SubmissionsRepositoryInterface{
 		 return submission.getSubmissionId();
 	}
 
-	@Override
-	public List<VSubmissions> getSubmissionsViews() {
-		return getSession().createQuery("from VSubmissions", VSubmissions.class).getResultList();
-	}
-
-	@Override
-	public VSubmissions getSubmissionsViewBySubmissionId(String submissionId) {
-		return getSession().createQuery("from VSubmissions where submissionId = :submissionId", VSubmissions.class).setParameter("submissionId", submissionId).getSingleResult();
-	}
+//	@Override
+//	public List<VSubmissions> getSubmissionsViews() {
+//		return getSession().createQuery("from VSubmissions", VSubmissions.class).getResultList();
+//	}
+//
+//	@Override
+//	public VSubmissions getSubmissionsViewBySubmissionId(String submissionId) {
+//		return getSession().createQuery("from VSubmissions where submissionId = :submissionId", VSubmissions.class).setParameter("submissionId", submissionId).getSingleResult();
+//	}
 
 	@Override
 	public Submissions getSpecificSubmissions(String assignmentId, String membershipId) {
@@ -122,10 +122,10 @@ public class SubmissionsRepository implements SubmissionsRepositoryInterface{
 		return entities.isEmpty() ? null : entities.get(0);
 	}
 
-	@Override
-	public List<VSubmissions> getSubmissionsViewsByAssignmentIdAndStatus(String assignmentId, SubmissionStatus status) {
-		return getSession().createQuery("from VSubmissions where assignmentId = :assignmentId and status = :status", VSubmissions.class).setParameter("status", status).setParameter("assignmentId", assignmentId).getResultList();
-	}
+//	@Override
+//	public List<VSubmissions> getSubmissionsViewsByAssignmentIdAndStatus(String assignmentId, SubmissionStatus status) {
+//		return getSession().createQuery("from VSubmissions where assignmentId = :assignmentId and status = :status", VSubmissions.class).setParameter("status", status).setParameter("assignmentId", assignmentId).getResultList();
+//	}
 
 	@Override
 	public List<Submissions> getByMembershipId(String membershipId) {

@@ -3,7 +3,7 @@ package com.classroom.ksh.service.interfaces;
 import java.util.List;
 
 import com.classroom.ksh.model.AnnouncementsModel;
-import com.classroom.ksh.viewentity.VAnnouncements;
+//import com.classroom.ksh.viewentity.VAnnouncements;
 
 public interface AnnouncementsServiceInterface {
 	public String saveAnnouncement(AnnouncementsModel announcement);
@@ -21,9 +21,9 @@ public interface AnnouncementsServiceInterface {
 	public List<AnnouncementsModel> getByMemAndClassId(String membershipId);
 	public List<AnnouncementsModel> getDeletedByClassroomId(String classroomId);
 	public List<AnnouncementsModel> getDeletedByMemAndClassId(String membershipId);
-	public List<VAnnouncements> getAnnouncementsViews();
-	public List<VAnnouncements> getAnnouncementsViewsByClassroomId(String classroomId);
-	public List<VAnnouncements> getAnnouncementsViewsByMembershipId(String membershipId);
-	public VAnnouncements getAnnouncementViewByAnnouncementId(String announcementId);
+//	public List<VAnnouncements> getAnnouncementsViews();
+//	public List<VAnnouncements> getAnnouncementsViewsByClassroomId(String classroomId);
+//	public List<VAnnouncements> getAnnouncementsViewsByMembershipId(String membershipId);
+//	public VAnnouncements getAnnouncementViewByAnnouncementId(String announcementId);
 
 }

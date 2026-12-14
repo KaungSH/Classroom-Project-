@@ -3,7 +3,7 @@ package com.classroom.ksh.repository.interfaces;
 import java.util.List;
 
 import com.classroom.ksh.entity.Assignments;
-import com.classroom.ksh.viewentity.VAssignments;
+//import com.classroom.ksh.viewentity.VAssignments;
 
 public interface AssignmentsRepositoryInterface {
 	public String saveAssignment(Assignments assignment);
@@ -21,10 +21,10 @@ public interface AssignmentsRepositoryInterface {
 	public List<Assignments> getByClassroomIdAndMembershipId(String membershipId);
 	public List<Assignments> getDeletedByClassroomId(String classroomId);
 	public List<Assignments> getDeletedByClassroomIdAndMembershipId(String membershipId);
-	public List<VAssignments> getAssignmentViews();
-	public List<VAssignments> getAssignmentViewsByMembershipId(String membershipId);
-	public List<VAssignments> getAssignmentViewsByClassroomId(String classroomId);
-	public VAssignments getAssignmentViewByAssignmentId(String assignmentId);
+//	public List<VAssignments> getAssignmentViews();
+//	public List<VAssignments> getAssignmentViewsByMembershipId(String membershipId);
+//	public List<VAssignments> getAssignmentViewsByClassroomId(String classroomId);
+//	public VAssignments getAssignmentViewByAssignmentId(String assignmentId);
 	public List<Assignments> getDueByClassroomId(String classroomId);
 
 }

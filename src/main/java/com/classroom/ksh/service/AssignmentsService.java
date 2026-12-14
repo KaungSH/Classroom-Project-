@@ -13,7 +13,7 @@ import com.classroom.ksh.model.AssignmentsModel;
 import com.classroom.ksh.repository.interfaces.AssignmentsRepositoryInterface;
 import com.classroom.ksh.service.interfaces.AssignmentsServiceInterface;
 import com.classroom.ksh.service.mappers.AssignmentsMapper;
-import com.classroom.ksh.viewentity.VAssignments;
+//import com.classroom.ksh.viewentity.VAssignments;
 
 import lombok.RequiredArgsConstructor;
 
@@ -130,25 +130,25 @@ public class AssignmentsService implements AssignmentsServiceInterface {
 		return assignMapper.toModelList(assignRepo.getDeletedByClassroomIdAndMembershipId(membershipId));
 	}
 
-	@Override
-	public List<VAssignments> getAssignmentViews() {
-		return assignRepo.getAssignmentViews();
-	}
-
-	@Override
-	public List<VAssignments> getAssignmentViewsByMembershipId(String membershipId) {
-		return assignRepo.getAssignmentViewsByMembershipId(membershipId);
-	}
-
-	@Override
-	public List<VAssignments> getAssignmentViewsByClassroomId(String classroomId) {
-		return assignRepo.getAssignmentViewsByClassroomId(classroomId);
-	}
-
-	@Override
-	public VAssignments getAssignmentViewByAssignmentId(String assignmentId) {
-		return assignRepo.getAssignmentViewByAssignmentId(assignmentId);
-	}
+//	@Override
+//	public List<VAssignments> getAssignmentViews() {
+//		return assignRepo.getAssignmentViews();
+//	}
+//
+//	@Override
+//	public List<VAssignments> getAssignmentViewsByMembershipId(String membershipId) {
+//		return assignRepo.getAssignmentViewsByMembershipId(membershipId);
+//	}
+//
+//	@Override
+//	public List<VAssignments> getAssignmentViewsByClassroomId(String classroomId) {
+//		return assignRepo.getAssignmentViewsByClassroomId(classroomId);
+//	}
+//
+//	@Override
+//	public VAssignments getAssignmentViewByAssignmentId(String assignmentId) {
+//		return assignRepo.getAssignmentViewByAssignmentId(assignmentId);
+//	}
 	
 	@Override
 	public List<AssignmentsModel> getDueByClassroomId(String classroomId) {
