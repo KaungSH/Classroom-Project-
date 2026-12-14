@@ -158,8 +158,6 @@ MAIL_PASSWORD=your_gmail_app_password
 
 Use a Gmail App Password rather than your regular Gmail account password.
 
-Keep your actual credentials private. Never commit them to GitHub.
-
 ### 4. Build the Project
 
 Run Maven:
@@ -181,10 +179,8 @@ Deploy the generated WAR file to your Tomcat 9 server.
 Start Tomcat and access the application through your browser:
 
 ```text
-http://localhost:8080/YOUR_CONTEXT_PATH/
+http://localhost:8080/com.classroom.ksh/
 ```
-
-The actual context path depends on your deployment configuration.
 
 ## Project Structure
 
