@@ -278,24 +278,6 @@ CREATE TABLE `submissions` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Table structure for table `test`
---
-
-DROP TABLE IF EXISTS `test`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `test` (
-  `id` int NOT NULL AUTO_INCREMENT,
-  `name` varchar(50) NOT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb3;
-/*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Table structure for table `users`
---
-
 DROP TABLE IF EXISTS `users`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
@@ -466,46 +448,6 @@ SET character_set_client = @saved_cs_client;
 -- Dumping events for database 'classroomdb2'
 --
 
---
--- Dumping routines for database 'classroomdb2'
---
-/*!50003 DROP PROCEDURE IF EXISTS `new_procedure` */;
-ALTER DATABASE `classroomdb2` CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci ;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
-DELIMITER ;;
-CREATE DEFINER=`root`@`localhost` PROCEDURE `new_procedure`(IN p_classroom_id VARCHAR(50))
-BEGIN
-	SELECT
-        vs.membership_id,
-        SUM(vs.max_score) AS total_max_score,
-        SUM(COALESCE(vs.marks, 0)) AS total_marks,
-
-        CASE
-            WHEN SUM(vs.max_score) = 0 THEN 0
-            ELSE
-                (SUM(COALESCE(vs.marks, 0))
-                / SUM(vs.max_score)) * 100
-        END AS mark_percentage
-
-    FROM v_scores vs
-
-    INNER JOIN memberships m
-        ON m.membership_id = vs.membership_id
-
-    WHERE m.classroom_id = p_classroom_id
-      AND m.role = 'STUDENT'
-
-    GROUP BY vs.membership_id;
-
-END ;;
-DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
 /*!50003 SET character_set_results = @saved_cs_results */ ;
